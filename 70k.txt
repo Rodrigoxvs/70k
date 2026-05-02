@@ -1,0 +1,119 @@
+# ANALISIS DE DATOS ALEATORIOS (70,000 REGISTROS)
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# CANTIDAD DE REGISTROS
+n = 70000
+
+# ID
+Id = np.arange(1, n+1)
+
+# NOMBRES
+Nombres = ['Aurelio','Maxim','Danya','Kira','Oscar','Aleria']
+Nombre_Aleatorio = np.random.choice(Nombres, n)
+
+# APELLIDOS
+Apellidos = ['Paz','Imeri','McKenzie','Kai-Lan','Phoenix','Velmont']
+Apellido_Aleatorio = np.random.choice(Apellidos, n)
+
+# GENERO
+Genero = ['F','M']
+Gen_Aleatorio = np.random.choice(Genero, n)
+
+# PAIS
+Pais = ['Italia','EE.UU','Albania','China','Cuba','España']
+Pais_Aleatorio = np.random.choice(Pais, n)
+
+# ESTADO
+Estado = ['Soltero(a)','Casado(a)']
+Estado_Aleatorio = np.random.choice(Estado, n)
+
+# PRODUCTO
+Productos = ['Laptop','Mouse','Teclado','Monitor','Tablet','Celular']
+Producto_Aleatorio = np.random.choice(Productos, n)
+
+# PROVEEDOR
+Proveedores = ['Dell','HP','Lenovo','Samsung','Apple','Asus']
+Proveedor_Aleatorio = np.random.choice(Proveedores, n)
+
+# PRECIO
+Precio = np.random.randint(100, 5000, n)
+
+# FLETE
+Flete = np.random.randint(20, 500, n)
+
+# EDAD
+Edad = np.random.randint(18, 80, n)
+
+# FECHA
+Fechas = ['Enero 2026','Febrero 2026','Marzo 2026','Abril 2026',
+          'Mayo 2026','Junio 2026','Julio 2026','Agosto 2026']
+Fecha_Aleatoria = np.random.choice(Fechas, n)
+
+# DATAFRAME
+Datos = {
+    'ID': Id,
+    'Nombre': Nombre_Aleatorio,
+    'Apellido': Apellido_Aleatorio,
+    'Genero': Gen_Aleatorio,
+    'Pais': Pais_Aleatorio,
+    'Estado': Estado_Aleatorio,
+    'Producto': Producto_Aleatorio,
+    'Proveedor': Proveedor_Aleatorio,
+    'Precio': Precio,
+    'Flete': Flete,
+    'Edad': Edad,
+    'Fecha': Fecha_Aleatoria
+}
+
+df = pd.DataFrame(Datos)
+
+# INFO GENERAL
+print(df.info())
+print(df.shape)
+print(df.describe())
+
+# ESTADISTICAS
+print("Media Precio:", df['Precio'].mean())
+print("Media Flete:", df['Flete'].mean())
+
+print("Min Precio:", df['Precio'].min())
+print("Max Precio:", df['Precio'].max())
+
+print("Min Flete:", df['Flete'].min())
+print("Max Flete:", df['Flete'].max())
+
+# CONTEOS
+print(df['Genero'].value_counts())
+print(df.groupby(['Pais','Genero']).size())
+
+# GRAFICAS
+
+# Histograma Precio
+plt.figure()
+df['Precio'].hist()
+plt.title("Histograma de Precio")
+plt.xlabel("Precio")
+plt.ylabel("Frecuencia")
+plt.show()
+
+# Histograma Flete
+plt.figure()
+df['Flete'].hist()
+plt.title("Histograma de Flete")
+plt.xlabel("Flete")
+plt.ylabel("Frecuencia")
+plt.show()
+
+# Barras por Producto
+plt.figure()
+df['Producto'].value_counts().plot(kind='bar')
+plt.title("Cantidad por Producto")
+plt.show()
+
+# Barras por Proveedor
+plt.figure()
+df['Proveedor'].value_counts().plot(kind='bar')
+plt.title("Cantidad por Proveedor")
+plt.show()
